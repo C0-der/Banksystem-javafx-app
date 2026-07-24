@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="720.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="tsiupackages.bankmanagementsystem.TransactionsController">
+   <children>
+      <VBox prefHeight="720.0" prefWidth="1080.0" style="-fx-background-color: #f5f5f5;">
+         <children>
+            <!-- Header -->
+            <Pane prefHeight="80.0" prefWidth="1080.0" style="-fx-background-color: #4A90E2;">
+               <children>
+                  <Label fx:id="lbl1" layoutX="350.0" layoutY="15.0" text="Transactions Management" textFill="WHITE">
+                     <font><Font size="30.0" /></font>
+                  </Label>
+                  <Button fx:id="accountsBtn" layoutX="880.0" layoutY="25.0" prefHeight="35.0" prefWidth="90.0"
+                          style="-fx-background-color: #FFFFFF; -fx-text-fill: #4A90E2; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8;"
+                          text="Accounts" onAction="#handleAccountsNav"/>
+                  <Button fx:id="menuBtn" layoutX="980.0" layoutY="25.0" prefHeight="35.0" prefWidth="80.0"
+                          style="-fx-background-color: #FFFFFF; -fx-text-fill: #4A90E2; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8;"
+                          text="Menu" onAction="#handleMenuNav"/>
+               </children>
+            </Pane>
+
+            <!-- Scrollable Content -->
+            <ScrollPane fitToWidth="true" prefHeight="640.0" prefWidth="1080.0" style="-fx-background-color: #f5f5f5; -fx-background: #f5f5f5;">
+               <content>
+                  <VBox prefWidth="1050.0" spacing="15.0" style="-fx-padding: 20;">
+                     <children>
+
+                        <!-- Transfer Section -->
+                        <TitledPane text="💸 Wire Transfer" animated="false" expanded="true">
+                           <style>-fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: #4A90E2;</style>
+                           <content>
+                              <GridPane hgap="15.0" vgap="12.0" style="-fx-padding: 15; -fx-background-color: #FFFFFF; -fx-background-radius: 10;">
+                                 <children>
+                                    <Label text="From Account:" textFill="#4A90E2" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                       <font><Font size="13" /></font>
+                                    </Label>
+                                    <TextField fx:id="fromField" prefHeight="35.0" prefWidth="300.0" promptText="Enter source account ID"
+                                               style="-fx-border-color: #4A90E2; -fx-border-radius: 5; -fx-padding: 0 0 0 10;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+
+                                    <Label text="To Account:" textFill="#4A90E2" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                       <font><Font size="13" /></font>
+                                    </Label>
+                                    <TextField fx:id="toField" prefHeight="35.0" prefWidth="300.0" promptText="Enter destination account ID"
+                                               style="-fx-border-color: #4A90E2; -fx-border-radius: 5; -fx-padding: 0 0 0 10;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                                    <Label text="Amount (LSL):" textFill="#4A90E2" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                       <font><Font size="13" /></font>
+                                    </Label>
+                                    <TextField fx:id="amountField" prefHeight="35.0" prefWidth="200.0" promptText="Enter amount"
+                                               style="-fx-border-color: #4A90E2; -fx-border-radius: 5; -fx-padding: 0 0 0 10;" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+
+                                    <Button fx:id="transferBtn" text="Transfer" prefHeight="40.0" prefWidth="120.0"
+                                            style="-fx-background-color: #50E3C2; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 8;"
+                                            onAction="#handleTransfer" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+                                 </children>
+                                 <columnConstraints>
+                                    <ColumnConstraints/>
+                                    <ColumnConstraints/>
+                                    <ColumnConstraints/>
+                                    <ColumnConstraints/>
+                                 </columnConstraints>
+                                 <rowConstraints>
+                                    <RowConstraints/>
+                                    <RowConstraints/>
+                                 </rowConstraints>
+                              </GridPane>
+                           </content>
+                        </TitledPane>
+
+                        <!-- Deposit and Withdraw Row -->
+                        <HBox spacing="20.0">
+                           <children>
+                              <!-- Deposit Section -->
+                              <TitledPane text="💰 Deposit Funds" animated="false" expanded="true" HBox.hgrow="ALWAYS">
+                                 <style>-fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: #4A90E2;</style>
+                                 <content>
+                                    <VBox spacing="12.0" style="-fx-padding: 15; -fx-background-color: #FFFFFF; -fx-background-radius: 10;">
+                                       <children>
+                                          <Label text="Account ID:" textFill="#4A90E2">
+                                             <font><Font size="13" /></font>
+                                          </Label>
+                                          <TextField fx:id="depositaccountField" promptText="Enter account ID"
+                                                     style="-fx-border-color: #4A90E2; -fx-border-radius: 5; -fx-padding: 0 0 0 10;" prefHeight="35.0"/>
+
+                                          <Label text="Amount (LSL):" textFill="#4A90E2">
+                                             <font><Font size="13" /></font>
+                                          </Label>
+                                          <TextField fx:id="depositamountField" promptText="Enter amount"
+                                                     style="-fx-border-color: #4A90E2; -fx-border-radius: 5; -fx-padding: 0 0 0 10;" prefHeight="35.0"/>
+
+                                          <Button fx:id="depositBtn" text="Deposit" prefHeight="40.0" prefWidth="120.0"
+                                                  style="-fx-background-color: #50E3C2; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 8;"
+                                                  onAction="#handleDeposit"/>
+                                       </children>
+                                    </VBox>
+                                 </content>
+                              </TitledPane>
+
+                              <!-- Withdraw Section -->
+                              <TitledPane text="🏧 Withdraw Funds" animated="false" expanded="true" HBox.hgrow="ALWAYS">
+                                 <style>-fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: #4A90E2;</style>
+                                 <content>
+                                    <VBox spacing="12.0" style="-fx-padding: 15; -fx-background-color: #FFFFFF; -fx-background-radius: 10;">
+                                       <children>
+                                          <Label text="Account ID:" textFill="#4A90E2">
+                                             <font><Font size="13" /></font>
+                                          </Label>
+                                          <TextField fx:id="withdrawalaccountField" promptText="Enter account ID"
+                                                     style="-fx-border-color: #4A90E2; -fx-border-radius: 5; -fx-padding: 0 0 0 10;" prefHeight="35.0"/>
+
+                                          <Label text="Amount (LSL):" textFill="#4A90E2">
+                                             <font><Font size="13" /></font>
+                                          </Label>
+                                          <TextField fx:id="withdrawalamountField" promptText="Enter amount"
+                                                     style="-fx-border-color: #4A90E2; -fx-border-radius: 5; -fx-padding: 0 0 0 10;" prefHeight="35.0"/>
+
+                                          <Button fx:id="confrimwithdrawalBtn" text="Withdraw" prefHeight="40.0" prefWidth="120.0"
+                                                  style="-fx-background-color: #F5A623; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 8;"
+                                                  onAction="#handleWithdraw"/>
+                                       </children>
+                                    </VBox>
+                                 </content>
+                              </TitledPane>
+                           </children>
+                        </HBox>
+
+                        <!-- Transactions Table -->
+                        <Label text="📋 Transaction History" textFill="#4A90E2">
+                           <font><Font size="18.0" /></font>
+                        </Label>
+
+                        <TableView fx:id="transactionsTable" prefHeight="280.0" prefWidth="1020.0"
+                                   style="-fx-border-color: #4A90E2; -fx-border-width: 2; -fx-font-size: 12px;">
+                           <columns>
+                              <TableColumn fx:id="transactionidColumn" text="Transaction ID" prefWidth="90.0"/>
+                              <TableColumn fx:id="fromaccountColumn" text="From Account" prefWidth="180.0"/>
+                              <TableColumn fx:id="toaccountColumn" text="To Account" prefWidth="180.0"/>
+                              <TableColumn fx:id="transactiontypeColumn" text="Transaction Type" prefWidth="230.0"/>
+                              <TableColumn fx:id="amountColumn" text="Amount (LSL)" prefWidth="150.0"/>
+                              <TableColumn fx:id="dateColumn" text="Date" prefWidth="190.0"/>
+                           </columns>
+                        </TableView>
+
+                        <!-- Update/Delete Section -->
+                        <TitledPane text="🔧 Update / Delete Transaction" animated="false" expanded="false">
+                           <style>-fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: #4A90E2;</style>
+                           <content>
+                              <GridPane hgap="15.0" vgap="12.0" style="-fx-padding: 15; -fx-background-color: #FFFFFF; -fx-background-radius: 10;">
+                                 <children>
+                                    <Label text="Transaction ID:" textFill="#4A90E2" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                       <font><Font size="13" /></font>
+                                    </Label>
+                                    <TextField fx:id="transactionidField" prefHeight="35.0" prefWidth="150.0" promptText="Enter ID"
+                                               style="-fx-border-color: #4A90E2; -fx-border-radius: 5; -fx-padding: 0 0 0 10;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+
+                                    <Label text="Transaction Type:" textFill="#4A90E2" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                       <font><Font size="13" /></font>
+                                    </Label>
+                                    <TextField fx:id="transactiontypeField" prefHeight="35.0" prefWidth="180.0" promptText="Enter new type"
+                                               style="-fx-border-color: #4A90E2; -fx-border-radius: 5; -fx-padding: 0 0 0 10;" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                                    <Label text="New Amount:" textFill="#4A90E2" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                       <font><Font size="13" /></font>
+                                    </Label>
+                                    <TextField fx:id="newamountField" prefHeight="35.0" prefWidth="150.0" promptText="Enter new amount"
+                                               style="-fx-border-color: #4A90E2; -fx-border-radius: 5; -fx-padding: 0 0 0 10;" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+
+                                    <VBox spacing="10.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                                       <children>
+                                          <Button fx:id="updateBtn" text="Update Transaction" prefHeight="35.0" prefWidth="140.0"
+                                                  style="-fx-background-color: #F5A623; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8;"
+                                                  onAction="#handleUpdate"/>
+                                          <Button fx:id="deleterecordBtn" text="Delete Transaction" prefHeight="35.0" prefWidth="140.0"
+                                                  style="-fx-background-color: #D0021B; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 8;"
+                                                  onAction="#handleDeleteRecord"/>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                                 <columnConstraints>
+                                    <ColumnConstraints/>
+                                    <ColumnConstraints/>
+                                    <ColumnConstraints/>
+                                    <ColumnConstraints/>
+                                 </columnConstraints>
+                                 <rowConstraints>
+                                    <RowConstraints/>
+                                    <RowConstraints/>
+                                 </rowConstraints>
+                              </GridPane>
+                           </content>
+                        </TitledPane>
+
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+         </children>
+      </VBox>
+
+      <!-- Status Footer -->
+      <Label fx:id="lbl13" layoutX="15.0" layoutY="690.0" text="Status: Ready" textFill="#4A90E2">
+         <font><Font size="13.0" /></font>
+      </Label>
+   </children>
+</AnchorPane>

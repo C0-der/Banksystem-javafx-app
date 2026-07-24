@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1270.0"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="tsiupackages.bankmanagementsystem.AccountsController">
+   <children>
+      <Pane prefHeight="700.0" prefWidth="1270.0" style="-fx-background-color: #f5f5f5;">
+         <children>
+            <!-- Header -->
+            <Pane prefHeight="80.0" prefWidth="1270.0" style="-fx-background-color: #4A90E2;">
+               <children>
+                  <Label fx:id="lbl1" layoutX="450.0" layoutY="15.0"
+                         text="Account Management" textFill="WHITE">
+                     <font><Font size="34.0" /></font>
+                  </Label>
+                  <Button fx:id="transactionBtn" layoutX="1050.0" layoutY="25.0" prefHeight="35.0" prefWidth="100.0"
+                          style="-fx-background-color: #FFFFFF; -fx-text-fill: #4A90E2; -fx-font-weight: bold; -fx-font-size: 14px;"
+                          text="Transactions" onAction="#handleTransactionsNav"/>
+                  <Button fx:id="menuBtn" layoutX="1170.0" layoutY="25.0" prefHeight="35.0" prefWidth="80.0"
+                          style="-fx-background-color: #FFFFFF; -fx-text-fill: #4A90E2; -fx-font-weight: bold; -fx-font-size: 14px;"
+                          text="Menu" onAction="#handleMenuNav"/>
+               </children>
+            </Pane>
+
+            <!-- Action Buttons -->
+            <Button fx:id="addBtn" layoutX="100.0" layoutY="110.0" prefHeight="40.0" prefWidth="180.0"
+                    style="-fx-background-color: #50E3C2; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 15px;"
+                    text="➕ Add Account" onAction="#handleAdd"/>
+            <Button fx:id="updateBtn" layoutX="545.0" layoutY="110.0" prefHeight="40.0" prefWidth="180.0"
+                    style="-fx-background-color: #F5A623; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 15px;"
+                    text="✏️ Update Account" onAction="#handleUpdate"/>
+            <Button fx:id="deleteBtn" layoutX="990.0" layoutY="110.0" prefHeight="40.0" prefWidth="180.0"
+                    style="-fx-background-color: #D0021B; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 15px;"
+                    text="🗑️ Delete Account" onAction="#handleDelete"/>
+
+            <!-- Accounts Table -->
+            <TableView fx:id="accountsTable" layoutX="50.0" layoutY="180.0" prefHeight="440.0" prefWidth="1170.0"
+                       style="-fx-border-color: #4A90E2; -fx-border-width: 2; -fx-font-size: 14px;">
+               <columns>
+                  <TableColumn fx:id="account_idColumn" text="Account ID" prefWidth="250.0"/>
+                  <TableColumn fx:id="accountownerColumn" text="Account Owner" prefWidth="450.0"/>
+                  <TableColumn fx:id="balanceColumn" text="Balance (LSL)" prefWidth="470.0"/>
+               </columns>
+            </TableView>
+         </children>
+      </Pane>
+
+      <!-- Status and Info -->
+      <Label fx:id="lbl2" layoutX="60.0" layoutY="640.0" text="Total Accounts:" textFill="#4A90E2">
+         <font><Font size="16.0" /></font>
+      </Label>
+      <Label fx:id="lbl3" layoutX="15.0" layoutY="665.0" text="Status: Ready" textFill="#4A90E2">
+         <font><Font size="16.0" /></font>
+      </Label>
+   </children>
+</AnchorPane>
