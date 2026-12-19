@@ -1,4 +1,4 @@
-package tsiupackages.bankmanagementsystem;
+package com.packages;
 
 import java.sql.SQLException;
 import java.util.ArrayList;

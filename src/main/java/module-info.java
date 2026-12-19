@@ -1,10 +1,10 @@
-module tsiupackages.bankmanagementsystem {
+module com.packages {
     requires javafx.controls;
     requires javafx.fxml;
     requires java.sql;
     requires jdk.compiler;
 
 
-    opens tsiupackages.bankmanagementsystem to javafx.fxml;
-    exports tsiupackages.bankmanagementsystem;
+    opens com.packages to javafx.fxml;
+    exports com.packages;
 }

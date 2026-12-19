@@ -5,7 +5,7 @@
 <?import javafx.scene.text.Font?>
 
 <AnchorPane prefHeight="720.0" prefWidth="1080.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="tsiupackages.bankmanagementsystem.TransactionsController">
+            fx:controller="com.packages.TransactionsController">
    <children>
       <VBox prefHeight="720.0" prefWidth="1080.0" style="-fx-background-color: #f5f5f5;">
          <children>
@@ -31,7 +31,7 @@
                      <children>
 
                         <!-- Transfer Section -->
-                        <TitledPane text="💸 Wire Transfer" animated="false" expanded="true">
+                        <TitledPane text="ðŸ’¸ Wire Transfer" animated="false" expanded="true">
                            <style>-fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: #4A90E2;</style>
                            <content>
                               <GridPane hgap="15.0" vgap="12.0" style="-fx-padding: 15; -fx-background-color: #FFFFFF; -fx-background-radius: 10;">
@@ -76,7 +76,7 @@
                         <HBox spacing="20.0">
                            <children>
                               <!-- Deposit Section -->
-                              <TitledPane text="💰 Deposit Funds" animated="false" expanded="true" HBox.hgrow="ALWAYS">
+                              <TitledPane text="ðŸ’° Deposit Funds" animated="false" expanded="true" HBox.hgrow="ALWAYS">
                                  <style>-fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: #4A90E2;</style>
                                  <content>
                                     <VBox spacing="12.0" style="-fx-padding: 15; -fx-background-color: #FFFFFF; -fx-background-radius: 10;">
@@ -102,7 +102,7 @@
                               </TitledPane>
 
                               <!-- Withdraw Section -->
-                              <TitledPane text="🏧 Withdraw Funds" animated="false" expanded="true" HBox.hgrow="ALWAYS">
+                              <TitledPane text="ðŸ§ Withdraw Funds" animated="false" expanded="true" HBox.hgrow="ALWAYS">
                                  <style>-fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: #4A90E2;</style>
                                  <content>
                                     <VBox spacing="12.0" style="-fx-padding: 15; -fx-background-color: #FFFFFF; -fx-background-radius: 10;">
@@ -130,7 +130,7 @@
                         </HBox>
 
                         <!-- Transactions Table -->
-                        <Label text="📋 Transaction History" textFill="#4A90E2">
+                        <Label text="ðŸ“‹ Transaction History" textFill="#4A90E2">
                            <font><Font size="18.0" /></font>
                         </Label>
 
@@ -147,7 +147,7 @@
                         </TableView>
 
                         <!-- Update/Delete Section -->
-                        <TitledPane text="🔧 Update / Delete Transaction" animated="false" expanded="false">
+                        <TitledPane text="ðŸ”§ Update / Delete Transaction" animated="false" expanded="false">
                            <style>-fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: #4A90E2;</style>
                            <content>
                               <GridPane hgap="15.0" vgap="12.0" style="-fx-padding: 15; -fx-background-color: #FFFFFF; -fx-background-radius: 10;">

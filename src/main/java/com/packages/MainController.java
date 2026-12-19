@@ -1,4 +1,4 @@
-package tsiupackages.bankmanagementsystem;
+package com.packages;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;

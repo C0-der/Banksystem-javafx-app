@@ -1,4 +1,4 @@
-package tsiupackages.bankmanagementsystem;
+package com.packages;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -24,7 +24,7 @@ public class AccountsController {
     @FXML private Button addBtn, updateBtn, deleteBtn, transactionBtn, menuBtn;
 
     public AccountsController() {
-        this.dao = new AccountDAO(HelloApplication.DB);
+        this.dao = new AccountDAO(BankApplication.DB);
     }
 
     @FXML
@@ -125,13 +125,13 @@ public class AccountsController {
             }
 
             try {
-                HelloApplication.DB.openConnection();
+                BankApplication.DB.openConnection();
                 String sql = "UPDATE Accounts SET accountOwner = ? WHERE account_id = ?";
-                HelloApplication.DB.setPstmt(sql);
-                HelloApplication.DB.getPstmt().setString(1, newOwner.trim());
-                HelloApplication.DB.getPstmt().setInt(2, Integer.parseInt(selected.getAccount_id()));
-                int rowsUpdated = HelloApplication.DB.getPstmt().executeUpdate();
-                HelloApplication.DB.closeConnection();
+                BankApplication.DB.setPstmt(sql);
+                BankApplication.DB.getPstmt().setString(1, newOwner.trim());
+                BankApplication.DB.getPstmt().setInt(2, Integer.parseInt(selected.getAccount_id()));
+                int rowsUpdated = BankApplication.DB.getPstmt().executeUpdate();
+                BankApplication.DB.closeConnection();
 
                 if (rowsUpdated > 0) {
                     lbl3.setText("Account updated successfully");
@@ -162,12 +162,12 @@ public class AccountsController {
         confirmAlert.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
                 try {
-                    HelloApplication.DB.openConnection();
+                    BankApplication.DB.openConnection();
                     String sql = "DELETE FROM Accounts WHERE account_id = ?";
-                    HelloApplication.DB.setPstmt(sql);
-                    HelloApplication.DB.getPstmt().setInt(1, Integer.parseInt(selected.getAccount_id()));
-                    int rowsDeleted = HelloApplication.DB.getPstmt().executeUpdate();
-                    HelloApplication.DB.closeConnection();
+                    BankApplication.DB.setPstmt(sql);
+                    BankApplication.DB.getPstmt().setInt(1, Integer.parseInt(selected.getAccount_id()));
+                    int rowsDeleted = BankApplication.DB.getPstmt().executeUpdate();
+                    BankApplication.DB.closeConnection();
 
                     if (rowsDeleted > 0) {
                         lbl3.setText("Account deleted successfully");

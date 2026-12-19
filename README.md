@@ -30,10 +30,10 @@ This project provides a clean, modular structure for managing accounts, transact
 
 ## Project Structure
 Banksystem-javafx-app/
-│── src/main/java/...   # Core application code
-│── src/main/resources/ # FXML layouts
-│── pom.xml             # Maven build configuration
-│── README.md           # Project documentation
+â”‚â”€â”€ src/main/java/...   # Core application code
+â”‚â”€â”€ src/main/resources/ # FXML layouts
+â”‚â”€â”€ pom.xml             # Maven build configuration
+â”‚â”€â”€ README.md           # Project documentation
 ---
 
 ## Getting Started
@@ -53,13 +53,13 @@ cd Banksystem-javafx-app
 ###
 ---
 ### Screenshots 
-Accounts View – Manage accounts with CRUD operations
+Accounts View â€“ Manage accounts with CRUD operations
 <img width="949" height="251" alt="Screenshot 2026-07-24 190343" src="https://github.com/user-attachments/assets/a070296d-19ab-414a-be71-1b7f0fe5b644" />
 
-Transactions View – Track and update transactions
+Transactions View â€“ Track and update transactions
 <img width="794" height="495" alt="Screenshot 2026-07-24 190154" src="https://github.com/user-attachments/assets/eb705dc5-e5ea-4675-83ed-2fe4eec52b6c" />
 
-Dashboard – Centralized navigation
+Dashboard â€“ Centralized navigation
 <img width="944" height="522" alt="Screenshot 2026-07-24 190321" src="https://github.com/user-attachments/assets/b3a12273-daf4-47e6-ad25-5b1cca6535af" />
 
 ### Future Improvements
@@ -70,11 +70,10 @@ Dashboard – Centralized navigation
 -Integration with cloud databases
 
 
-### Author
-Sehloho Tsiu  
-Passionate Software Engineer from Lesotho
+### Database Setup
+Copy `.env.example` to `.env`, replace the placeholder values, and load the schema:
 
-# LinkedIn: sehloho-tšiu (linkedin.com in Bing)
-
-# GitHub: C0-der
+```bash
+mysql -u root -p < database/schema.sql
+```
 

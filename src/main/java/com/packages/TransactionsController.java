@@ -1,4 +1,4 @@
-package tsiupackages.bankmanagementsystem;
+package com.packages;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -14,7 +14,7 @@ import java.sql.SQLException;
 
 public class TransactionsController {
 
-    private final AccountDAO dao = new AccountDAO(HelloApplication.DB);
+    private final AccountDAO dao = new AccountDAO(BankApplication.DB);
 
     @FXML private TextField fromField, toField, amountField;
     @FXML private TextField depositaccountField, depositamountField;
@@ -43,10 +43,10 @@ public class TransactionsController {
     private void loadTransactions() {
         ObservableList<Transaction> data = FXCollections.observableArrayList();
         try {
-            HelloApplication.DB.openConnection();
+            BankApplication.DB.openConnection();
             String sql = "SELECT * FROM Transactions ORDER BY transaction_id DESC";
-            HelloApplication.DB.display(sql);
-            ResultSet rs = HelloApplication.DB.getRs();
+            BankApplication.DB.display(sql);
+            ResultSet rs = BankApplication.DB.getRs();
 
             int count = 0;
             while (rs.next()) {
@@ -66,7 +66,7 @@ public class TransactionsController {
                 ));
             }
 
-            HelloApplication.DB.closeConnection();
+            BankApplication.DB.closeConnection();
             transactionsTable.setItems(data);
 
             // Update status with count
@@ -215,27 +215,27 @@ public class TransactionsController {
                 return;
             }
 
-            HelloApplication.DB.openConnection();
+            BankApplication.DB.openConnection();
             int updates = 0;
 
             if (!newType.isEmpty()) {
                 String sql = "UPDATE Transactions SET tranction_type = ? WHERE transaction_id = ?";
-                HelloApplication.DB.setPstmt(sql);
-                HelloApplication.DB.getPstmt().setString(1, newType);
-                HelloApplication.DB.getPstmt().setInt(2, Integer.parseInt(transId));
-                updates += HelloApplication.DB.getPstmt().executeUpdate();
+                BankApplication.DB.setPstmt(sql);
+                BankApplication.DB.getPstmt().setString(1, newType);
+                BankApplication.DB.getPstmt().setInt(2, Integer.parseInt(transId));
+                updates += BankApplication.DB.getPstmt().executeUpdate();
             }
 
             if (!newAmountText.isEmpty()) {
                 double newAmount = Double.parseDouble(newAmountText);
                 String sql = "UPDATE Transactions SET amount = ? WHERE transaction_id = ?";
-                HelloApplication.DB.setPstmt(sql);
-                HelloApplication.DB.getPstmt().setDouble(1, newAmount);
-                HelloApplication.DB.getPstmt().setInt(2, Integer.parseInt(transId));
-                updates += HelloApplication.DB.getPstmt().executeUpdate();
+                BankApplication.DB.setPstmt(sql);
+                BankApplication.DB.getPstmt().setDouble(1, newAmount);
+                BankApplication.DB.getPstmt().setInt(2, Integer.parseInt(transId));
+                updates += BankApplication.DB.getPstmt().executeUpdate();
             }
 
-            HelloApplication.DB.closeConnection();
+            BankApplication.DB.closeConnection();
 
             if (updates > 0) {
                 lbl13.setText("Transaction updated successfully (" + updates + " field(s) updated)");
@@ -271,12 +271,12 @@ public class TransactionsController {
             confirmAlert.showAndWait().ifPresent(response -> {
                 if (response == ButtonType.OK) {
                     try {
-                        HelloApplication.DB.openConnection();
+                        BankApplication.DB.openConnection();
                         String sql = "DELETE FROM Transactions WHERE transaction_id = ?";
-                        HelloApplication.DB.setPstmt(sql);
-                        HelloApplication.DB.getPstmt().setInt(1, Integer.parseInt(transId));
-                        int rows = HelloApplication.DB.getPstmt().executeUpdate();
-                        HelloApplication.DB.closeConnection();
+                        BankApplication.DB.setPstmt(sql);
+                        BankApplication.DB.getPstmt().setInt(1, Integer.parseInt(transId));
+                        int rows = BankApplication.DB.getPstmt().executeUpdate();
+                        BankApplication.DB.closeConnection();
 
                         if (rows > 0) {
                             lbl13.setText("Transaction deleted successfully");
@@ -324,7 +324,7 @@ public class TransactionsController {
     // Helper method to refresh accounts table if AccountsController is active
     private void refreshAccountsTable() {
         try {
-            AccountDAO tempDao = new AccountDAO(HelloApplication.DB);
+            AccountDAO tempDao = new AccountDAO(BankApplication.DB);
             tempDao.getAllAccounts();
         } catch (SQLException e) {
             // Ignore - accounts will refresh when viewed
