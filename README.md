@@ -1,79 +1,77 @@
-# BankSystem JavaFX App
+# Bank Management System
 
-A JavaFX-based Bank Management System designed to demonstrate core concepts of software engineering, UI/UX design, and database integration.  
-This project provides a clean, modular structure for managing accounts, transactions, and dashboards in a professional desktop application.
-
----
+A JavaFX desktop application for managing bank accounts and recording account transactions through a MySQL database.
 
 ## Features
-- Accounts View
-  - Create, Read, Update, Delete (CRUD) operations on bank accounts
-  - Organized TableView with clear labels and status indicators
-- Transactions View
-  - Transfer and update operations with transaction logs
-  - Rollback-ready design for safe operations
-- Main Dashboard
-  - Central navigation panel
-  - Quick access to Accounts and Transactions
 
----
+- Create, view, update, and delete bank accounts.
+- Record deposits, withdrawals, and transfers.
+- Review transaction history.
+- Navigate between account and transaction management from the dashboard.
 
-## Tech Stack
-- Language: Java (JavaFX)
-- Frontend: FXML, CSS (JavaFX styling)
-- Backend: JavaFX Controllers, Business Logic
-- Database: MySQL / PostgreSQL (configurable)
-  
+## Technology
 
+- Java 25
+- JavaFX 21
+- FXML and JavaFX CSS
+- MySQL with MySQL Connector/J
+- Maven Wrapper
 
----
+## Getting started
 
-## Project Structure
-Banksystem-javafx-app/
-â”‚â”€â”€ src/main/java/...   # Core application code
-â”‚â”€â”€ src/main/resources/ # FXML layouts
-â”‚â”€â”€ pom.xml             # Maven build configuration
-â”‚â”€â”€ README.md           # Project documentation
----
-
-## Getting Started
 ### Prerequisites
-- Java 17+
-- Maven
-- MySQL/PostgreSQL (optional, for persistence)
 
-### Installation
+- JDK 25
+- MySQL Server
 
-# Clone the repository
-git clone https://github.com/C0-der/Banksystem-javafx-app.git
+The included Maven Wrapper handles the Maven installation.
 
-# Navigate into the project
-cd Banksystem-javafx-app
+### Configure the database
 
-###
----
-### Screenshots 
-Accounts View â€“ Manage accounts with CRUD operations
-<img width="949" height="251" alt="Screenshot 2026-07-24 190343" src="https://github.com/user-attachments/assets/a070296d-19ab-414a-be71-1b7f0fe5b644" />
+1. Copy `.env.example` to `.env`.
+2. Set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD`. The database credentials must match a MySQL account on that server.
+3. Initialize the schema as a MySQL administrator:
 
-Transactions View â€“ Track and update transactions
-<img width="794" height="495" alt="Screenshot 2026-07-24 190154" src="https://github.com/user-attachments/assets/eb705dc5-e5ea-4675-83ed-2fe4eec52b6c" />
+   ```cmd
+   mysql -u root -p < database/schema.sql
+   ```
 
-Dashboard â€“ Centralized navigation
-<img width="944" height="522" alt="Screenshot 2026-07-24 190321" src="https://github.com/user-attachments/assets/b3a12273-daf4-47e6-ad25-5b1cca6535af" />
+The optional `bank_app` account statements at the end of `database/schema.sql` are comments and will not run as written. To use them, uncomment the statements, replace the password placeholder, and execute them as a MySQL administrator. Set `DB_USER=bank_app` and the matching `DB_PASSWORD` in `.env`. Database credentials are separate from application sign-in credentials.
 
-### Future Improvements
--Authentication & role-based access
+### Run the application
 
--Enhanced transaction rollback
+From the repository folder:
 
--Integration with cloud databases
-
-
-### Database Setup
-Copy `.env.example` to `.env`, replace the placeholder values, and load the schema:
-
-```bash
-mysql -u root -p < database/schema.sql
+```cmd
+mvnw.cmd javafx:run
 ```
+
+In PowerShell, use `.\mvnw.cmd javafx:run`.
+
+### Run tests
+
+```cmd
+mvnw.cmd test
+```
+
+## Screenshots
+
+### Accounts
+
+<img width="949" height="251" alt="Accounts view" src="https://github.com/user-attachments/assets/a070296d-19ab-414a-be71-1b7f0fe5b644" />
+
+### Transactions
+
+<img width="794" height="495" alt="Transactions view" src="https://github.com/user-attachments/assets/eb705dc5-e5ea-4675-83ed-2fe4eec52b6c" />
+
+### Dashboard
+
+<img width="944" height="522" alt="Dashboard" src="https://github.com/user-attachments/assets/b3a12273-daf4-47e6-ad25-5b1cca6535af" />
+
+## Project policies
+
+- [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [MIT License](LICENSE)
 
