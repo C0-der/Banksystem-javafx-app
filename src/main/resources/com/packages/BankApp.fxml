@@ -2,106 +2,159 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<AnchorPane prefHeight="700.0" prefWidth="1270.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.packages.MainController">
-   <children>
-      <Pane fx:id="pane1" prefHeight="700.0" prefWidth="1270.0" style="-fx-background-color: #f5f5f5;">
+<BorderPane fx:id="pane1" prefHeight="700.0" prefWidth="1270.0"
+            stylesheets="@bank-theme.css" styleClass="app-screen"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.packages.MainController">
+   <left>
+      <VBox fx:id="pane2" prefWidth="230.0" styleClass="sidebar">
          <children>
-            <!-- Sidebar -->
-            <Pane fx:id="pane2" prefHeight="700.0" prefWidth="220.0" style="-fx-background-color: #4A90E2;">
+            <HBox alignment="CENTER_LEFT" spacing="11.0">
                <children>
-                  <Label layoutX="50.0" layoutY="30.0" text="BANK" textFill="#FFFFFF">
-                     <font><Font size="28.0"/></font>
-                  </Label>
-                  <Label layoutX="50.0" layoutY="65.0" text="MANAGEMENT" textFill="#FFFFFF">
-                     <font><Font size="18.0"/></font>
-                  </Label>
-
-                  <Button fx:id="accountBtn" layoutX="30.0" layoutY="140.0" prefHeight="50.0" prefWidth="160.0"
-                          style="-fx-background-color: #FFFFFF; -fx-text-fill: #4A90E2; -fx-font-weight: bold; -fx-font-size: 16px; -fx-background-radius: 10;"
-                          text="ðŸ¦ Accounts"/>
-                  <Button fx:id="transactionsBtn" layoutX="30.0" layoutY="210.0" prefHeight="50.0" prefWidth="160.0"
-                          style="-fx-background-color: #FFFFFF; -fx-text-fill: #4A90E2; -fx-font-weight: bold; -fx-font-size: 16px; -fx-background-radius: 10;"
-                          text="ðŸ’° Transactions"/>
-                  <Button fx:id="logoutBtn" layoutX="50.0" layoutY="630.0" prefHeight="40.0" prefWidth="120.0"
-                          style="-fx-background-color: #D0021B; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 8;"
-                          text="ðŸšª Log Out"/>
-                  <Label fx:id="lbl7" layoutX="30.0" layoutY="550.0" text="Welcome" textFill="#FFFFFF" wrapText="true" prefWidth="160.0">
-                     <font><Font size="16.0" /></font>
-                  </Label>
+                  <StackPane styleClass="brand-mark">
+                     <children>
+                        <SVGPath styleClass="brand-icon"
+                                 content="M 12 2 L 2 7 L 2 9 L 22 9 L 22 7 Z M 4 11 L 6 11 L 6 19 L 4 19 Z M 11 11 L 13 11 L 13 19 L 11 19 Z M 18 11 L 20 11 L 20 19 L 18 19 Z M 2 21 L 22 21 L 22 23 L 2 23 Z"/>
+                     </children>
+                  </StackPane>
+                  <VBox spacing="2.0">
+                     <children>
+                        <Label text="BANK MANAGEMENT" styleClass="brand-name"/>
+                        <Label text="OPERATIONS" styleClass="brand-caption"/>
+                     </children>
+                  </VBox>
                </children>
-            </Pane>
-
-            <!-- Title -->
-            <Label fx:id="lbl1" layoutX="280.0" layoutY="40.0" text="Bank Management System" textFill="#4A90E2">
-               <font><Font size="42.0"/></font>
-            </Label>
-
-            <!-- Dashboard Cards -->
-            <Pane layoutX="280.0" layoutY="130.0" prefHeight="200.0" prefWidth="450.0"
-                  style="-fx-background-color: #FFFFFF; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5); -fx-background-radius: 15;">
+            </HBox>
+            <Region minHeight="24.0"/>
+            <Label text="WORKSPACE" styleClass="sidebar-label"/>
+            <Button fx:id="accountBtn" text="Accounts" maxWidth="Infinity" styleClass="sidebar-button">
+               <graphic>
+                  <SVGPath styleClass="icon"
+                           content="M 12 12 A 4 4 0 1 0 12 4 A 4 4 0 0 0 12 12 Z M 4 21 C 4 17 7 15 12 15 C 17 15 20 17 20 21 Z"/>
+               </graphic>
+            </Button>
+            <Button fx:id="transactionsBtn" text="Transactions" maxWidth="Infinity" styleClass="sidebar-button">
+               <graphic>
+                  <SVGPath styleClass="icon"
+                           content="M 3 7 L 18 7 L 15 4 L 17 2 L 23 8 L 17 14 L 15 12 L 18 9 L 3 9 Z M 21 17 L 6 17 L 9 20 L 7 22 L 1 16 L 7 10 L 9 12 L 6 15 L 21 15 Z"/>
+               </graphic>
+            </Button>
+            <Region VBox.vgrow="ALWAYS"/>
+            <VBox styleClass="sidebar-user" spacing="4.0">
                <children>
-                  <Label layoutX="30.0" layoutY="30.0" text="Manage Accounts" textFill="#4A90E2">
-                     <font><Font size="24.0"/></font>
-                  </Label>
-                  <Label layoutX="30.0" layoutY="75.0" text="Create, update, and manage bank" textFill="#666666">
-                     <font><Font size="14.0"/></font>
-                  </Label>
-                  <Label layoutX="30.0" layoutY="100.0" text="accounts with ease." textFill="#666666">
-                     <font><Font size="14.0"/></font>
-                  </Label>
-                  <Button fx:id="managemyaccountsBtn" layoutX="300.0" layoutY="140.0" prefHeight="40.0" prefWidth="120.0"
-                          style="-fx-background-color: #50E3C2; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 8;"
-                          text="Go â†’"/>
+                  <Label fx:id="lbl7" text="Welcome" wrapText="true"/>
+                  <Label text="Signed in to operations" styleClass="muted-label"/>
                </children>
-            </Pane>
-
-            <Pane layoutX="800.0" layoutY="130.0" prefHeight="200.0" prefWidth="450.0"
-                  style="-fx-background-color: #FFFFFF; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5); -fx-background-radius: 15;">
-               <children>
-                  <Label layoutX="30.0" layoutY="30.0" text="Transactions" textFill="#4A90E2">
-                     <font><Font size="24.0"/></font>
-                  </Label>
-                  <Label layoutX="30.0" layoutY="75.0" text="Deposit, withdraw, and transfer" textFill="#666666">
-                     <font><Font size="14.0"/></font>
-                  </Label>
-                  <Label layoutX="30.0" layoutY="100.0" text="money between accounts." textFill="#666666">
-                     <font><Font size="14.0"/></font>
-                  </Label>
-                  <Button fx:id="viewtransactionsBtn" layoutX="300.0" layoutY="140.0" prefHeight="40.0" prefWidth="120.0"
-                          style="-fx-background-color: #F5A623; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 8;"
-                          text="Go â†’"/>
-               </children>
-            </Pane>
-
-            <!-- Info Panel -->
-            <Pane layoutX="280.0" layoutY="370.0" prefHeight="280.0" prefWidth="970.0"
-                  style="-fx-background-color: #FFFFFF; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5); -fx-background-radius: 15;">
-               <children>
-                  <Label layoutX="30.0" layoutY="25.0" text="System Information" textFill="#4A90E2">
-                     <font><Font size="22.0"/></font>
-                  </Label>
-                  <Label layoutX="30.0" layoutY="70.0" text="ðŸ¦ Welcome to the Bank Management System of Lesotho" textFill="#333333">
-                     <font><Font size="16.0"/></font>
-                  </Label>
-                  <Label layoutX="30.0" layoutY="105.0" text="âœ“ This system is designed to be simple and user-friendly." textFill="#666666">
-                     <font><Font size="14.0"/></font>
-                  </Label>
-                  <Label layoutX="30.0" layoutY="135.0" text="âœ“ The user interface ensures compatibility with all generations." textFill="#666666">
-                     <font><Font size="14.0"/></font>
-                  </Label>
-                  <Label layoutX="30.0" layoutY="165.0" text="âœ“ Please visit the Central Bank of Lesotho to view laws and regulations." textFill="#666666">
-                     <font><Font size="14.0"/></font>
-                  </Label>
-                  <Label layoutX="30.0" layoutY="195.0" text="âœ“ Enhanced privacy and security measures are implemented." textFill="#666666">
-                     <font><Font size="14.0"/></font>
-                  </Label>
-               </children>
-            </Pane>
+            </VBox>
+            <Button fx:id="logoutBtn" text="Log out" maxWidth="Infinity" styleClass="sidebar-logout">
+               <graphic>
+                  <SVGPath styleClass="icon"
+                           content="M 10 3 L 20 3 L 20 21 L 10 21 L 10 18 L 17 18 L 17 6 L 10 6 Z M 3 11 L 12 11 L 12 8 L 17 12 L 12 16 L 12 13 L 3 13 Z"/>
+               </graphic>
+            </Button>
          </children>
-      </Pane>
-   </children>
-</AnchorPane>
+      </VBox>
+   </left>
+   <top>
+      <HBox styleClass="topbar">
+         <children>
+            <VBox spacing="3.0">
+               <children>
+                  <Label fx:id="lbl1" text="Operations overview" styleClass="page-title"/>
+                  <Label text="Account and transaction management" styleClass="page-subtitle"/>
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="SECURE WORKSPACE" styleClass="status-pill"/>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox styleClass="dashboard-content">
+         <children>
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="Banking operations" styleClass="section-title"/>
+                  <Label text="Choose an area to manage. Your existing account and transaction workflows are unchanged." styleClass="muted-label"/>
+               </children>
+            </VBox>
+            <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <VBox styleClass="feature-card-highlight" HBox.hgrow="ALWAYS">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                           <children>
+                              <StackPane styleClass="icon-tile">
+                                 <children>
+                                    <SVGPath styleClass="icon"
+                                             content="M 12 3 L 3 8 L 3 10 L 21 10 L 21 8 Z M 5 12 L 7 12 L 7 19 L 5 19 Z M 11 12 L 13 12 L 13 19 L 11 19 Z M 17 12 L 19 12 L 19 19 L 17 19 Z M 3 21 L 21 21 L 21 23 L 3 23 Z"/>
+                                 </children>
+                              </StackPane>
+                              <Label text="ACCOUNTS" styleClass="eyebrow"/>
+                           </children>
+                        </HBox>
+                        <Label text="Account management" styleClass="section-title"/>
+                        <Label text="Create accounts, review balances, and maintain account holder details." wrapText="true" styleClass="muted-label"/>
+                        <Region VBox.vgrow="ALWAYS"/>
+                        <Button fx:id="managemyaccountsBtn" text="Open accounts" styleClass="primary-button">
+                           <graphic>
+                              <SVGPath styleClass="icon"
+                                       content="M 3 10 L 15 10 L 15 5 L 23 12 L 15 19 L 15 14 L 3 14 Z"/>
+                           </graphic>
+                        </Button>
+                     </children>
+                  </VBox>
+                  <VBox styleClass="feature-card" HBox.hgrow="ALWAYS">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                           <children>
+                              <StackPane styleClass="icon-tile">
+                                 <children>
+                                    <SVGPath styleClass="icon"
+                                             content="M 3 7 L 18 7 L 15 4 L 17 2 L 23 8 L 17 14 L 15 12 L 18 9 L 3 9 Z M 21 17 L 6 17 L 9 20 L 7 22 L 1 16 L 7 10 L 9 12 L 6 15 L 21 15 Z"/>
+                                 </children>
+                              </StackPane>
+                              <Label text="PAYMENTS" styleClass="eyebrow"/>
+                           </children>
+                        </HBox>
+                        <Label text="Transactions" styleClass="section-title"/>
+                        <Label text="Record deposits, withdrawals, and transfers, then review transaction history." wrapText="true" styleClass="muted-label"/>
+                        <Region VBox.vgrow="ALWAYS"/>
+                        <Button fx:id="viewtransactionsBtn" text="Open transactions" styleClass="teal-button">
+                           <graphic>
+                              <SVGPath styleClass="icon"
+                                       content="M 3 10 L 15 10 L 15 5 L 23 12 L 15 19 L 15 14 L 3 14 Z"/>
+                           </graphic>
+                        </Button>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <HBox styleClass="surface-card" alignment="CENTER_LEFT" spacing="14.0">
+               <children>
+                  <StackPane styleClass="icon-tile">
+                     <children>
+                        <SVGPath styleClass="success-icon"
+                                 content="M 12 2 A 10 10 0 1 0 12 22 A 10 10 0 1 0 12 2 Z M 10 16 L 6 12 L 7.5 10.5 L 10 13 L 16.5 6.5 L 18 8 Z"/>
+                     </children>
+                  </StackPane>
+                  <VBox spacing="4.0">
+                     <children>
+                        <Label text="Operations workspace" styleClass="section-title"/>
+                        <Label text="Use the navigation to manage accounts or process and review transactions." styleClass="muted-label"/>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

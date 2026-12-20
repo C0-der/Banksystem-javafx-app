@@ -4,56 +4,90 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<AnchorPane prefHeight="700.0" prefWidth="1270.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.packages.LoginController">
-   <children>
-      <Pane prefHeight="700.0" prefWidth="1270.0" style="-fx-background-color: linear-gradient(to bottom right, #4A90E2, #357ABD);">
+<BorderPane prefHeight="700.0" prefWidth="1270.0"
+            stylesheets="@bank-theme.css"
+            styleClass="login-screen"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.packages.LoginController">
+   <center>
+      <HBox styleClass="login-layout">
          <children>
-            <!-- Login Card -->
-            <Pane layoutX="385.0" layoutY="150.0" prefHeight="400.0" prefWidth="500.0"
-                  style="-fx-background-color: #FFFFFF; -fx-background-radius: 20; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 20, 0, 0, 10);">
+            <VBox minWidth="420.0" prefWidth="470.0" maxWidth="520.0" styleClass="login-brand-panel">
                <children>
-                  <Label layoutX="150.0" layoutY="40.0" text="Welcome Back!" textFill="#4A90E2">
-                     <font><Font size="28.0"/></font>
-                  </Label>
-                  <Label layoutX="150.0" layoutY="85.0" text="Please login to your account" textFill="#666666">
-                     <font><Font size="14.0"/></font>
-                  </Label>
-
-                  <ImageView fx:id="padlock" fitHeight="80.0" fitWidth="80.0" layoutX="210.0" layoutY="120.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../Images/padlock.png" />
-                     </image>
-                  </ImageView>
-
-                  <Label layoutX="80.0" layoutY="220.0" text="Username" textFill="#4A90E2">
-                     <font><Font size="14.0"/></font>
-                  </Label>
-                  <TextField fx:id="usernameField" layoutX="80.0" layoutY="245.0" prefHeight="40.0" prefWidth="340.0"
-                             promptText="Enter your username"
-                             style="-fx-border-color: #4A90E2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 0 0 0 10;"/>
-
-                  <Label layoutX="80.0" layoutY="300.0" text="Password" textFill="#4A90E2">
-                     <font><Font size="14.0"/></font>
-                  </Label>
-                  <PasswordField fx:id="PasswordField" layoutX="80.0" layoutY="325.0" prefHeight="40.0" prefWidth="340.0"
-                                 promptText="Enter your password"
-                                 style="-fx-border-color: #4A90E2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 0 0 0 10;"/>
-
-                  <Button fx:id="loginBtn" layoutX="200.0" layoutY="390.0" prefHeight="45.0" prefWidth="100.0"
-                          style="-fx-background-color: #50E3C2; -fx-text-fill: #FFFFFF; -fx-font-weight: bold; -fx-font-size: 16px; -fx-background-radius: 8;"
-                          text="Login"/>
+                  <HBox alignment="CENTER_LEFT" spacing="12.0">
+                     <children>
+                        <StackPane styleClass="brand-mark">
+                           <children>
+                              <SVGPath styleClass="brand-icon"
+                                       content="M 12 2 L 2 7 L 2 9 L 22 9 L 22 7 Z M 4 11 L 6 11 L 6 19 L 4 19 Z M 11 11 L 13 11 L 13 19 L 11 19 Z M 18 11 L 20 11 L 20 19 L 18 19 Z M 2 21 L 22 21 L 22 23 L 2 23 Z"/>
+                           </children>
+                        </StackPane>
+                        <VBox spacing="2.0">
+                           <children>
+                              <Label text="BANK MANAGEMENT" styleClass="brand-name"/>
+                              <Label text="LESOTHO | OPERATIONS" styleClass="brand-caption"/>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <Region VBox.vgrow="ALWAYS"/>
+                  <VBox spacing="13.0" styleClass="login-brand-copy">
+                     <children>
+                        <Label text="SECURE BANKING WORKSPACE" styleClass="eyebrow"/>
+                        <Label text="Clear oversight. Confident decisions." wrapText="true" styleClass="login-headline"/>
+                        <Label text="Manage accounts and review transactions in one focused workspace, built for everyday banking operations." wrapText="true" styleClass="login-description"/>
+                     </children>
+                  </VBox>
+                  <Region VBox.vgrow="ALWAYS"/>
+                  <HBox alignment="CENTER_LEFT" spacing="9.0">
+                     <children>
+                        <SVGPath styleClass="brand-icon"
+                                 content="M 12 2 L 3 6 L 4 14 C 5 18 8 21 12 23 C 16 21 19 18 20 14 L 21 6 Z M 10 15 L 7 12 L 8.5 10.5 L 10 12 L 15.5 7 L 17 8.5 Z"/>
+                        <Label text="Protected access for authorized staff" styleClass="login-description"/>
+                     </children>
+                  </HBox>
                </children>
-            </Pane>
+            </VBox>
+            <VBox alignment="CENTER" styleClass="login-form-panel" HBox.hgrow="ALWAYS">
+               <children>
+                  <VBox maxWidth="380.0" spacing="13.0" styleClass="login-form">
+                     <children>
+                        <Label text="Welcome back" styleClass="login-title"/>
+                        <Label text="Sign in to your banking workspace" styleClass="login-subtitle"/>
+                        <Region minHeight="5.0"/>
+                        <Label text="Username" styleClass="field-label"/>
+                        <TextField fx:id="usernameField" prefHeight="44.0"
+                                   promptText="Enter your username"/>
+                        <Label text="Password" styleClass="field-label"/>
+                        <PasswordField fx:id="PasswordField" prefHeight="44.0"
+                                       promptText="Enter your password"/>
+                        <Button fx:id="loginBtn" text="Sign in" prefHeight="44.0"
+                                maxWidth="Infinity" styleClass="login-submit"/>
+                        <Label text="Use your application account credentials." styleClass="login-subtitle"/>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
          </children>
-      </Pane>
-      <Label fx:id="lbl4" layoutX="20.0" layoutY="670.0" text="Status: Ready" textFill="#FFFFFF">
-         <font><Font size="14.0"/></font>
-      </Label>
-   </children>
-</AnchorPane>
+      </HBox>
+   </center>
+   <bottom>
+      <HBox styleClass="login-footer">
+         <children>
+            <SVGPath styleClass="success-icon"
+                     content="M 12 2 A 10 10 0 1 0 12 22 A 10 10 0 1 0 12 2 Z M 10 16 L 6 12 L 7.5 10.5 L 10 13 L 16.5 6.5 L 18 8 Z"/>
+            <Label fx:id="lbl4" text="Status: Ready" styleClass="status-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="BANK MANAGEMENT SYSTEM"/>
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>
