@@ -58,15 +58,15 @@ mvnw.cmd test
 
 ### Accounts
 
-<img width="949" height="251" alt="Accounts view" src="https://github.com/user-attachments/assets/a070296d-19ab-414a-be71-1b7f0fe5b644" />
+<img width="944" height="516" alt="Screenshot 2026-12-20 093314" src="https://github.com/user-attachments/assets/b17ea851-fa40-4245-bbb3-450ef211689c" />
 
 ### Transactions
 
-<img width="794" height="495" alt="Transactions view" src="https://github.com/user-attachments/assets/eb705dc5-e5ea-4675-83ed-2fe4eec52b6c" />
+<img width="932" height="508" alt="Screenshot 2026-12-20 093352" src="https://github.com/user-attachments/assets/6e91db6f-599c-48ae-b3c3-a856946932e3" />
 
 ### Dashboard
 
-<img width="944" height="522" alt="Dashboard" src="https://github.com/user-attachments/assets/b3a12273-daf4-47e6-ad25-5b1cca6535af" />
+<img width="945" height="521" alt="Screenshot 2026-12-20 092027" src="https://github.com/user-attachments/assets/651f8049-50e6-4741-9c5d-175afb268c85" />
 
 ## Project policies
 
